@@ -103,6 +103,14 @@ export const projects: Project[] = [
     url: "https://github.com/KritinRane/ai201-project1-unofficial-guide-starter",
   },
   {
+    name: "DuckFitnessPal",
+    period: "Nov 2025 — Mar 2026",
+    description:
+      "Macro-tracking app ingesting 13,000+ Stevens dining items via the DineOnCampus API, with a Python sync pipeline and a real-time TDEE-based dashboard.",
+    tags: ["Next.js", "TypeScript", "Prisma", "Python"],
+    url: "https://github.com/KritinRane/DuckFitnessPal",
+  },
+  {
     name: "Hitch",
     period: "Mar 2026 — Present",
     description:
@@ -112,26 +120,18 @@ export const projects: Project[] = [
     url: "https://github.com/AaravL/QuackHacks-HomeSafely",
   },
   {
-    name: "Snooze",
-    period: "Dec 2025 — Present",
-    description:
-      "Sleep-optimization platform generating personalized schedules from circadian-rhythm algorithms, backed by a Flask API and Chart.js visualizations.",
-    tags: ["React", "Python", "Flask", "Chart.js"],
-  },
-  {
-    name: "DuckFitnessPal",
-    period: "Nov 2025 — Mar 2026",
-    description:
-      "Macro-tracking app ingesting 13,000+ Stevens dining items via the DineOnCampus API, with a Python sync pipeline and a real-time TDEE-based dashboard.",
-    tags: ["Next.js", "TypeScript", "Prisma", "Python"],
-    url: "https://github.com/KritinRane/DuckFitnessPal",
-  },
-  {
     name: "Algorithmic Trading Backtester",
     period: "Sep 2025 — Oct 2025",
     description:
       "Full-stack app for configuring and visualizing algorithmic trading backtests, with a FastAPI backend for trade simulation and a React frontend for real-time analytics.",
     tags: ["Python", "FastAPI", "React", "JavaScript"],
     url: "https://github.com/KritinRane/Fullstack-Backtester",
+  },
+  {
+    name: "Snooze",
+    period: "Dec 2025 — Present",
+    description:
+      "Sleep-optimization platform generating personalized schedules from circadian-rhythm algorithms, backed by a Flask API and Chart.js visualizations.",
+    tags: ["React", "Python", "Flask", "Chart.js"],
   },
 ];
