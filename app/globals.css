@@ -356,3 +356,16 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
 @media (max-width: 600px) {
   .listening-picks { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* Rich text from Notion follows the existing article typography. */
+.blog-prose ul, .blog-prose ol { padding-left: 1.5rem; margin: 18px 0; line-height: 1.9; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+.blog-prose blockquote { border-left: 2px solid var(--line); padding-left: 20px; margin: 24px 0; color: var(--muted); }
+.blog-prose pre { overflow-x: auto; padding: 18px; background: #151f28; border-radius: 4px; font-size: 13px; }
+.blog-prose code { overflow-wrap: anywhere; }
+.blog-prose img { max-width: 100%; height: auto; margin: 24px auto; }
+.blog-prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 24px 0; }
+.blog-prose th, .blog-prose td { padding: 10px 14px; border: 1px solid var(--line); text-align: left; }
+.blog-prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }

@@ -1,41 +1,76 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { profile } from "@/lib/data";
-import { validContributionData, type ContributionData, type ContributionDay } from "@/lib/contributions";
+import { CONTRIBUTION_YEAR, validContributionData, type ContributionData, type ContributionDay } from "@/lib/contributions";
 
-// Temporary display total requested by the portfolio owner; replace with live data later.
-const DISPLAY_TOTAL = 567;
-const CACHE_KEY = "kritin-ghchart-data-v1";
+const CACHE_KEY = `kritin-github-contributions-v3-${CONTRIBUTION_YEAR}`;
+const REFRESH_MS = 5 * 60 * 1000;
 const dateLabel = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const dayLabel = (day: ContributionDay) => `${day.count.toLocaleString("en-US")} ${day.count === 1 ? "contribution" : "contributions"} on ${dateLabel(day.date)}`;
 
 export default function ContributionCalendar() {
   const [data, setData] = useState<ContributionData | null>(null);
   const [active, setActive] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
 
   useEffect(() => {
-    const controller = new AbortController();
     let alive = true;
-    try {
-      const stored = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if (stored && validContributionData(stored.data)) {
-        setData(stored.data);
-        if (Date.now() - stored.at < 3600000) return;
-      }
-    } catch {}
-    void fetch("/api/contributions", { signal: controller.signal })
-      .then(response => { if (!response.ok) throw new Error("Chart unavailable"); return response.json(); })
-      .then(result => {
+    let controller: AbortController | null = null;
+    let timer: ReturnType<typeof setTimeout>;
+    let requestTimeout: ReturnType<typeof setTimeout>;
+    let refreshedAt = 0;
+    let fetching = false;
+    async function refresh() {
+      clearTimeout(timer);
+      if (!alive || document.hidden || fetching) return;
+      const remaining = refreshedAt + REFRESH_MS - Date.now();
+      if (remaining > 0) { timer = setTimeout(refresh, remaining); return; }
+      fetching = true;
+      controller = new AbortController();
+      requestTimeout = setTimeout(() => controller?.abort(), 15000);
+      let retryIn = REFRESH_MS;
+      try {
+        const response = await fetch("/api/contributions", { signal: controller.signal });
+        if (!response.ok) throw new Error("Contributions unavailable");
+        const result = await response.json();
         if (!validContributionData(result)) throw new Error("Invalid calendar");
         if (!alive) return;
         setData(result);
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: result })); } catch {}
-      })
-      .catch(() => { /* Keep the SVG chart visible when daily data is unavailable. */ });
-    return () => { alive = false; controller.abort(); };
+        setUnavailable(false);
+        refreshedAt = Date.now();
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: refreshedAt, data: result })); } catch {}
+      } catch {
+        if (alive) {
+          setUnavailable(true);
+          try {
+            const stored = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+            if (stored && Number.isFinite(stored.at) && stored.at > 0 && stored.at <= Date.now() &&
+                Date.now() - stored.at <= 86400000 && validContributionData(stored.data)) {
+              setData(current => current || stored.data);
+            }
+          } catch {}
+        }
+        retryIn = 60000;
+      } finally {
+        clearTimeout(requestTimeout);
+        fetching = false;
+        if (alive && !document.hidden) timer = setTimeout(refresh, retryIn);
+      }
+    }
+    const onVisibility = () => { if (document.hidden) clearTimeout(timer); else void refresh(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("focus", refresh);
+    void refresh();
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      clearTimeout(requestTimeout);
+      controller?.abort();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
 
   const days = data?.days || [];
@@ -50,7 +85,7 @@ export default function ContributionCalendar() {
     return i > weeks.length - 3 ? "" : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
   });
   const selected = days.find(day => day.date === active);
-  const focusDate = active || days.at(-1)?.date;
+  const focusDate = selected?.date || days.at(-1)?.date;
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const offsets: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
@@ -90,10 +125,8 @@ export default function ContributionCalendar() {
           </div>
         </div>
         <output className="activity-selection" aria-live="polite">{selected ? dayLabel(selected) : "\u00a0"}</output>
-      </> : <>
-        <div className="contribution-scroll"><Image className="contribution-chart themed-fallback" src="https://ghchart.rshah.org/KritinRane" width={663} height={104} alt="KritinRane’s GitHub contributions" unoptimized /></div>
-      </>}
-      <div className="activity-summary"><p><strong>{DISPLAY_TOTAL.toLocaleString("en-US")}</strong> contributions this year</p>{data && <div className="activity-legend" aria-label="Less to more activity"><span>less</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={`activity-day level-${level}`}/>)}<span>more</span></div>}</div>
+      </> : <div className="activity-loading" role="status">{unavailable ? <a href={profile.links.github} target="_blank" rel="noreferrer">view contributions on GitHub ↗</a> : "Loading contributions…"}</div>}
+      <div className="activity-summary"><p><strong>{data ? data.total.toLocaleString("en-US") : "—"}</strong> {data?.total === 1 ? "contribution" : "contributions"} in {CONTRIBUTION_YEAR}</p>{data && <div className="activity-legend" aria-label="Less to more activity"><span>less</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={`activity-day level-${level}`}/>)}<span>more</span></div>}</div>
     </section>
   );
 }

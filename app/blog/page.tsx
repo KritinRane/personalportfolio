@@ -1,12 +1,16 @@
+import { getPublishedPosts } from "@/lib/notion-blog";
 import type { Metadata } from "next";
 import Link from "next/link";
+import BlogViews from "@/components/BlogViews";
 import ListeningShelf from "@/components/ListeningShelf";
-import { formatPostDate, getPosts, readingTime } from "@/lib/blog";
+import { formatPostDate, readingTime } from "@/lib/blog";
 
 export const metadata: Metadata = { title: "Blog" };
 
-export default function Blog() {
-  const posts = getPosts();
+export const revalidate = 60;
+
+export default async function Blog() {
+  const posts = await getPublishedPosts();
   return (
     <main className="inner-page blog-page">
       <div className="page-heading"><h1>Blog</h1></div>
@@ -19,7 +23,7 @@ export default function Blog() {
               <div>
                 <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
                 <p>{post.description}</p>
-                <div className="blog-entry-meta"><span>{readingTime(post)} min read</span>{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                <div className="blog-entry-meta">{!post.notionPageId && <span>{readingTime(post)} min read</span>}<BlogViews slug={post.slug} />{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
               </div>
             </article>
           ))}

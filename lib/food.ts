@@ -11,62 +11,62 @@ export type Dish = {
 export const dishes: Dish[] = [
   {
     "id": "chicken-rice-meal-prep",
-    "name": "Chicken & rice meal prep",
+    "name": "Mexican Chicken Rice with Broccolini",
     "image": "/food/chicken-rice-meal-prep.png",
-    "alt": "A glass container of chicken and rice with peppers, beans, shredded cheese, and broccolini."
+    "alt": "Mexican Chicken Rice with Broccolini"
   },
   {
     "id": "pasta-in-progress",
-    "name": "Pasta in progress",
+    "name": "Marry Me Pasta",
     "image": "/food/pasta-in-progress.png",
-    "alt": "A pan of sauced pasta being photographed on a phone in the kitchen."
+    "alt": "Marry Me Pasta"
   },
   {
     "id": "chicken-rice-potatoes",
-    "name": "Chicken, rice & potatoes",
+    "name": "Chicken, Rice, Potatoes",
     "image": "/food/chicken-rice-potatoes.png",
-    "alt": "Chicken pieces, white rice with sauce, and potatoes topped with shredded cheese on a white plate."
+    "alt": "Chicken, Rice, Potatoes"
   },
   {
     "id": "chicken-rice-greens",
-    "name": "Chicken, rice & greens",
+    "name": "Chicken, Rice, Stir-Fried Broccolini and Mushrooms",
     "image": "/food/chicken-rice-greens.png",
-    "alt": "Sliced chicken over white rice with a white sauce, broccolini, and mushrooms."
+    "alt": "Chicken, Rice, Stir-Fried Broccolini and Mushrooms"
   },
   {
     "id": "pasta-bread-potatoes",
-    "name": "Pasta, bread & potatoes",
+    "name": "Pasta with chicken meatballs, sourdough, and baked chicken on the side.",
     "image": "/food/pasta-bread-potatoes.png",
-    "alt": "Penne in an orange sauce topped with shredded cheese, served with bread and a bowl of roasted potatoes."
+    "alt": "Pasta with chicken meatballs, sourdough, and baked chicken on the side."
   },
   {
     "id": "toasted-sandwich-wedges",
-    "name": "Toasted sandwich & wedges",
+    "name": "Toasted Chicken Sandwich with Peppers, Pepper Jack Cheese, Chutney, and Potato Wedges",
     "image": "/food/toasted-sandwich-wedges.png",
-    "alt": "Two halves of a toasted sandwich with potato wedges on a white plate."
+    "alt": "Toasted Chicken Sandwich with Peppers, Pepper Jack Cheese, Chutney, and Potato Wedges"
   },
   {
     "id": "burger-chips",
-    "name": "Burger & chips",
+    "name": "Chicken Burger with lettuce, chips (in the burger as well for crunch points), hot sauce, and ranch. On the side: chips and buffalo dip (don’t judge).",
     "image": "/food/burger-chips.png",
-    "alt": "A burger with lettuce on a sesame bun, potato chips, and a side of dip."
+    "alt": "Chicken Burger with lettuce, chips (in the burger as well for crunch points), hot sauce, and ranch. On the side: chips and buffalo dip (don’t judge)."
   },
   {
     "id": "noodles-eggs",
-    "name": "Noodles & eggs",
+    "name": "Buldak with eggs",
     "image": "/food/noodles-eggs.png",
-    "alt": "Creamy noodles topped with boiled egg quarters in a pan."
+    "alt": "Buldak with eggs"
   },
   {
     "id": "veggie-cheese-scramble",
-    "name": "Veggie & cheese scramble",
+    "name": "Veggie Egg Scramble with cut-up broccolini and ground turkey.",
     "image": "/food/veggie-cheese-scramble.png",
-    "alt": "Scrambled eggs with vegetables and shredded cheese on a white plate."
+    "alt": "Veggie Egg Scramble with cut-up broccolini and ground turkey."
   },
   {
     "id": "chicken-rice",
-    "name": "Chicken & rice",
+    "name": "Chicken Meal Prep with chicken and shrimp.",
     "image": "/food/chicken-rice.png",
-    "alt": "Chicken pieces beside white rice drizzled with sauce."
+    "alt": "Chicken Meal Prep with chicken and shrimp."
   }
 ];
