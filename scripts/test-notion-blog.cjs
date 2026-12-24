@@ -25,6 +25,18 @@ const env = { NOTION_API_KEY: 'test-only', NOTION_BLOG_DATA_SOURCE_ID: source };
 (async () => {
   assert.equal((await load().getPublishedPosts())[0], local[0], 'Local post stays live before setup');
   await assert.rejects(() => load({ NOTION_API_KEY: 'test-only' }).getPublishedPosts(), /incomplete/);
+  // Model the actual 2026-12-01 API projection, including its title-only default.
+  const projected = load(env, async url => {
+    const fields = new URL(url).searchParams.getAll('filter_properties');
+    const page = row();
+    page.properties = Object.fromEntries(Object.entries(page.properties).filter(([name]) =>
+      fields.length ? fields.includes(name) || (name === 'Title' && fields.includes('title')) : name === 'Title'));
+    return Response.json({ results: [page], has_more: false });
+  });
+  const projectedPosts = await projected.getPublishedPosts();
+  assert.equal(projectedPosts.length, 1, 'Published posts survive the title-only API default');
+  assert.equal(projectedPosts[0].description, 'First post');
+  assert.equal(projectedPosts[0].tags[0], 'Personal');
   const requests = [];
   const api = load(env, async (url, options) => {
     requests.push({ url, options });

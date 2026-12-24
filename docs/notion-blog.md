@@ -1,11 +1,20 @@
 # Notion publishing setup
 
-Status: site-side integration is ready; the Notion workspace and server credential
-still need connecting. Until both are configured, the existing Blog 1 stays live.
+Status: the Notion database and production connection are live. The production
+deployment was verified on December 24, 2026: Blog 1 appears on `/blog` and its
+complete article opens at `/blog/blog-1`. Keep the source fix in
+`lib/notion-blog.ts` on the GitHub production branch before a future Git-based
+redeploy; the current deployment was uploaded directly to Vercel.
+
+- Database: [Portfolio Blog](https://app.notion.com/p/440920b4bb9081c78d28dd6b7db625d8)
+- Data source ID: `440920b4-bb90-8168-ac2c-000b0ba7155e`
+- Imported post: [Blog 1](https://app.notion.com/p/440920b4bb9081688452d295eb32ec46)
+- Blog 1 preserves the complete body from `lib/blog.ts`, slug `blog-1`, date
+  `2026-12-16`, and description. Published is checked, ready for connection.
 
 ## Database
 
-Create a dedicated **Portfolio Blog** database, with these exact properties:
+The dedicated **Portfolio Blog** database has these exact properties:
 
 | Property | Type | Purpose |
 | --- | --- | --- |
@@ -21,9 +30,8 @@ headings, bold/italic text, links, quotes, lists, code blocks, images and simple
 tables. Advanced Notion-specific XML blocks/embeds are displayed as text rather
 than executable HTML. Truncated or inaccessible Markdown is rejected.
 
-Import the existing first post with Slug `blog-1` and Date `2026-12-16`, preserving
-its body from `lib/blog.ts`. This preserves the URL and accumulated views. Finish
-the import before enabling the production connection.
+The existing first post is imported with Slug `blog-1` and Date `2026-12-16`,
+preserving its body from `lib/blog.ts`. This preserves the URL and accumulated views.
 
 ## Private website connection
 
@@ -35,7 +43,7 @@ database. Do not make your workspace public.
 In the Vercel project's environment settings, add:
 
 - `NOTION_API_KEY`: the private connection token (never paste it into chat or commit it).
-- `NOTION_BLOG_DATA_SOURCE_ID`: the database's data source ID, not its view ID.
+- `NOTION_BLOG_DATA_SOURCE_ID`: `440920b4-bb90-8168-ac2c-000b0ba7155e`.
 
 Use the ID returned by the database's `data_sources` list or the Notion connector.
 Keep these variables server-only, without a `NEXT_PUBLIC_` prefix. Configure both

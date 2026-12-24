@@ -4,6 +4,9 @@ import { getPosts as getLocalPosts, type BlogPost } from "@/lib/blog";
 
 export const NOTION_BLOG_TAG = "notion-blog";
 const API_VERSION = "2026-12-01";
+// This API version returns only titles unless properties are explicitly requested.
+const POST_PROPERTIES = ["title", "Slug", "Date", "Description", "Tags", "Published"]
+  .map(property => `filter_properties=${encodeURIComponent(property)}`).join("&");
 type RichText = { plain_text?: string; text?: { content?: string } };
 type Property = { type?: string; title?: RichText[]; rich_text?: RichText[]; checkbox?: boolean; date?: { start: string } | null; multi_select?: { name: string }[] };
 type Page = { id: string; archived?: boolean; in_trash?: boolean; properties: Record<string, Property> };
@@ -56,7 +59,7 @@ export const getPublishedPosts = cache(async (): Promise<BlogPost[]> => {
   const cursors = new Set<string>();
   let cursor: string | undefined;
   do {
-    const page: PageList = await request(`data_sources/${config.source}/query`, {
+    const page: PageList = await request(`data_sources/${config.source}/query?${POST_PROPERTIES}`, {
       filter: { property: "Published", checkbox: { equals: true } },
       sorts: [{ property: "Date", direction: "descending" }], page_size: 100,
       ...(cursor ? { start_cursor: cursor } : {}),
