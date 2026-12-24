@@ -1,8 +1,10 @@
 # Notion publishing setup
 
-Status: site-side integration and the Notion database are ready. The private
-server credential still needs configuring before live verification. Until the
-runtime connection is configured, the existing local Blog 1 stays live.
+Status: the Notion database and production connection are live. The production
+deployment was verified on December 24, 2026: Blog 1 appears on `/blog` and its
+complete article opens at `/blog/blog-1`. Keep the source fix in
+`lib/notion-blog.ts` on the GitHub production branch before a future Git-based
+redeploy; the current deployment was uploaded directly to Vercel.
 
 - Database: [Portfolio Blog](https://app.notion.com/p/440920b4bb9081c78d28dd6b7db625d8)
 - Data source ID: `440920b4-bb90-8168-ac2c-000b0ba7155e`
